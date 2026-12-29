@@ -1,0 +1,296 @@
+{
+  "common": {
+    "save": "Guardar",
+    "load": "Cargar",
+    "delete": "Eliminar",
+    "done": "Listo",
+    "cancel": "Cancelar",
+    "dismiss": "Cerrar"
+  },
+  "header": {
+    "tagline": "Transmite tu micrófono a Icecast.",
+    "setup": "Ajustes"
+  },
+  "mode": {
+    "simple": "Simple",
+    "studio": "Estudio",
+    "relay": "Retransmisión"
+  },
+  "relay": {
+    "sectionTitle": "Retransmisión (retransmitir un flujo)",
+    "source": "Fuente",
+    "sources": "Fuentes",
+    "sourcesLabel": "Fuentes guardadas",
+    "manage": "Gestionar",
+    "pickSource": "Elige una fuente…",
+    "newSource": "Nueva",
+    "addFirstSource": "Añadir una URL para retransmitir",
+    "emptyHint": "Aún no hay fuentes de retransmisión. Añade una para empezar.",
+    "nameField": "Nombre",
+    "urlField": "URL del flujo",
+    "deleteHint": "Eliminar esta fuente",
+    "upstreamLevel": "Nivel de entrada",
+    "status": {
+      "idle": "Inactivo",
+      "connecting": "Conectando…",
+      "streaming": "Recibiendo flujo",
+      "reconnecting": "Reconectando…",
+      "stopped": "Detenido"
+    },
+    "errors": {
+      "nameRequired": "Se requiere un nombre.",
+      "urlRequired": "Se requiere una URL.",
+      "nameTaken": "Ya existe una fuente con este nombre."
+    },
+    "enabledModesLabel": "Modos disponibles",
+    "enabledModesHint": "Oculta los modos que no uses para simplificar la barra superior. Al menos un modo permanecerá visible."
+  },
+  "device": {
+    "label": "Micrófono",
+    "empty": "No se encontró ningún micrófono",
+    "default": " (predeterminado)",
+    "refresh": "Actualizar micrófonos",
+    "pick": "Elige un micrófono",
+    "change": "Cambiar micrófono"
+  },
+  "vu": {
+    "label": "Nivel en vivo"
+  },
+  "simple": {
+    "serverPrefix": "Servidor:",
+    "noServer": "No hay ningún servidor configurado. Abre Ajustes para añadir uno."
+  },
+  "goLive": {
+    "go": "Salir al aire",
+    "stop": "Detener transmisión",
+    "connecting": "Conectando…"
+  },
+  "status": {
+    "ready": "Listo para transmitir",
+    "connecting": "Conectando…",
+    "live": "Al aire",
+    "reconnecting": "Reconectando…",
+    "reconnectingIn": "Reconectando en {seconds}s…",
+    "offAir": "Fuera del aire",
+    "micOpen": "Micrófono abierto",
+    "micMuted": "Micrófono silenciado",
+    "noInput": "Sin entrada",
+    "monitorOn": "Monitor activado",
+    "monitorOff": "Monitor desactivado",
+    "monitorMuteHint": "Silenciar monitor (silenciar altavoces)",
+    "monitorUnmuteHint": "Activar monitor (escucharte)"
+  },
+  "nowPlaying": {
+    "label": "Al aire",
+    "pressPlay": "Pulsa Reproducir",
+    "emptyQueue": "La cola está vacía",
+    "upNext": "Siguiente:",
+    "lastTrack": "Última pista en la cola",
+    "upFirst": "Primero: {title}",
+    "addBelow": "Añade algunas pistas abajo.",
+    "tracksInQueue_one": "{count} pista en la cola",
+    "tracksInQueue_other": "{count} pistas en la cola",
+    "elapsed": "transcurrido",
+    "remaining": "restante",
+    "unknownDuration": "en vivo"
+  },
+  "transport": {
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "stop": "Detener",
+    "next": "Siguiente"
+  },
+  "queue": {
+    "title": "Cola",
+    "add": "Añadir pistas",
+    "nowPlaying": "Sonando ahora",
+    "empty": "Aún no hay pistas",
+    "emptyHint": "Haz clic aquí o en «Añadir pistas» para empezar una cola.",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "remove": "Quitar"
+  },
+  "carts": {
+    "title": "Cartuchos",
+    "hint": "Haz clic para reproducir",
+    "slot": "Ranura {n}",
+    "remove": "Quitar cartucho"
+  },
+  "mic": {
+    "open": "Micrófono abierto",
+    "tapToOpen": "Pulsa para abrir el micrófono",
+    "panelLabel": "Micrófono"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "serversTitle": "Servidores",
+    "newServer": "Nuevo",
+    "deleteServer": "Eliminar este servidor",
+    "empty": "Aún no hay servidores",
+    "emptyHint": "Haz clic en «Nuevo» para crear el primero.",
+    "selectHint": "Elige un servidor de la lista o haz clic en «Nuevo».",
+    "active": "Activo",
+    "serverNamePlaceholder": "Servidor sin título",
+    "nameTaken": "Ya existe un servidor con este nombre.",
+    "savedAuto": "Guardado automáticamente.",
+    "language": "Idioma",
+    "languageAuto": "Auto",
+    "languageEn": "English",
+    "languageFr": "Français",
+    "languageEs": "Español",
+    "server": "Servidor",
+    "host": "Host",
+    "port": "Puerto",
+    "mount": "Punto de montaje",
+    "username": "Usuario",
+    "password": "Contraseña",
+    "encoding": "Codificación",
+    "format": "Formato",
+    "bitrate": "Tasa de bits",
+    "advanced": "Avanzado",
+    "reconnect": "Intervalo de reconexión (segundos — 0 para desactivar)",
+    "ducking": "Volumen de la música con el micrófono abierto",
+    "duckingHint": "Baja el nivel de la música para que tu voz se escuche con claridad.",
+    "crossfade": "Fundido cruzado entre pistas",
+    "crossfadeHint": "Mezcla suavemente la pista anterior con la siguiente al saltar.",
+    "secondsShort": "s",
+    "off": "Desactivado",
+    "audioBehavior": "Comportamiento de audio",
+    "diagnosticTitle": "Diagnóstico",
+    "diagnosticHint": "¿Tienes algún problema? Copia un informe de diagnóstico (versión, dispositivos, errores recientes y las últimas 300 líneas de registro) para pegarlo en un reporte de error.",
+    "diagnosticCopy": "Copiar informe de diagnóstico",
+    "diagnosticCopied": "Diagnóstico copiado al portapapeles",
+    "diagnosticFailed": "No se pudo copiar el diagnóstico",
+    "tab": {
+      "servers": "Servidores",
+      "relay": "Fuentes de retransmisión",
+      "metadata": "Título emitido",
+      "advanced": "Avanzado"
+    },
+    "transport": "Tipo de conexión",
+    "transportIcecast": "Icecast / Shoutcast",
+    "transportWebcast": "AzuraCast (Web DJ)",
+    "webdjPath": "Ruta Web DJ",
+    "webdjPathHint": "La ruta de la página Web DJ de tu emisora — normalmente /webdj/tu-emisora/",
+    "endpointPreview": "Aircast se conectará a",
+    "transportIcecastShort": "El puerto de transmisión habitual de la emisora.",
+    "transportWebcastShort": "Puerto 443 — atraviesa cortafuegos de escuelas y empresas.",
+    "endpointSecure": "Conexión cifrada (TLS)",
+    "endpointPlaintext": "Sin cifrar — permitido solo en esta máquina"
+  },
+  "link": {
+    "title": "Añadir servidor desde un enlace",
+    "subtitle": "Aircast ha recibido un enlace mágico con la configuración de un servidor.",
+    "questionMark": "¿Añadir este servidor a tu lista?",
+    "name": "Nombre",
+    "server": "Servidor",
+    "credentials": "Credenciales",
+    "encoding": "Codificación",
+    "anonymous": "(sin contraseña)",
+    "add": "Añadir servidor",
+    "renamedHint": "Ya existe un servidor con este nombre — se guardará como «{name}».",
+    "paste": "Pegar enlace",
+    "pasteHint": "Pega un enlace aircast:// desde el portapapeles.",
+    "pasteInvalid": "El portapapeles no contiene un enlace de Aircast válido.",
+    "pasteEmpty": "Tu portapapeles está vacío.",
+    "transport": "Conexión"
+  },
+  "broadcast": {
+    "label": "Emitiendo ahora",
+    "labelShort": "Título al aire",
+    "sectionLabel": "Emisión",
+    "edit": "Editar",
+    "editHint": "Abrir los ajustes del título de emisión"
+  },
+  "flow": {
+    "micLabel": "Micrófono",
+    "relayLabel": "Fuente de entrada",
+    "serverLabel": "Servidor",
+    "servers": "Servidores",
+    "manage": "Gestionar",
+    "serverPickCTA": "Añadir un servidor",
+    "serverPickPrompt": "Elige un servidor…"
+  },
+  "modeSwitch": {
+    "title": "Cambio de modo en directo",
+    "subtitle": "Esto afectará a lo que se está emitiendo actualmente.",
+    "lead": {
+      "simple": "Cambiar al modo Simple hará lo siguiente:",
+      "studio": "Cambiar al modo Estudio hará lo siguiente:",
+      "relay": "Cambiar al modo Retransmisión hará lo siguiente:"
+    },
+    "effect": {
+      "musicStops": "Detener la música que está sonando.",
+      "micOpens": "Abrir el micrófono al aire.",
+      "micCloses": "Silenciar el micrófono (silencio al aire hasta que lo vuelvas a abrir).",
+      "silence": "No hay música en la cola — la emisión quedará en silencio hasta que pulses Reproducir.",
+      "relayStops": "Detener la retransmisión (la fuente externa actual saldrá del aire).",
+      "upstreamStarts": "Empezar a emitir la URL de retransmisión al aire.",
+      "generic": "Reemplazar la salida actual del estudio por otra fuente."
+    },
+    "cancel": "Cancelar",
+    "confirm": "Cambiar de todos modos"
+  },
+  "metadata": {
+    "sectionTitle": "Emisión del título en curso",
+    "enabled": "Enviar un título a mi servidor Icecast",
+    "modeLabel": "Fuente",
+    "mode": {
+      "auto": "Desde la música",
+      "static": "Texto fijo",
+      "file": "Archivo externo"
+    },
+    "modeHint": {
+      "auto": "Compone la plantilla inferior usando las etiquetas de la pista actual. Si no hay etiquetas, usa el nombre del archivo.",
+      "static": "Envía un texto fijo. Útil para programas hablados o pausas.",
+      "file": "Lee un archivo de texto periódicamente y envía su contenido. Útil para sincronizar con otra herramienta (Mixxx, RadioDJ…)."
+    },
+    "template": "Plantilla",
+    "variablesHint": "Haz clic para insertar en el campo de arriba",
+    "staticText": "Texto a emitir",
+    "staticPlaceholder": "Estás escuchando Radio XYZ",
+    "filePath": "Archivo",
+    "fileNone": "(ningún archivo seleccionado)",
+    "fileBrowse": "Examinar…",
+    "filePoll": "Leer cada",
+    "micOverride": "Reemplazar cuando el micrófono esté abierto",
+    "micOverridePlaceholder": "Programa en vivo — {show}",
+    "micOverrideHint": "Vacío = sin reemplazo (se usa el título compuesto habitual). Admite las mismas variables que la plantilla.",
+    "identityLabel": "Identidad",
+    "stationName": "Nombre de la emisora",
+    "showName": "Nombre del programa",
+    "showPlaceholder": "El matinal",
+    "testPush": "Enviar el título actual ahora",
+    "testOk": "¡Enviado!",
+    "testErr": "Error al enviar",
+    "testHint": "Envía manualmente el título compuesto a tu servidor. Útil para verificar credenciales y conectividad."
+  },
+  "about": {
+    "tagline": "Transmisión de radio de código abierto.",
+    "body": "Aircast es una aplicación de escritorio gratuita y nativa para transmitir un micrófono (y más) a cualquier servidor Icecast. Sin suscripciones ni dependencia de la nube — tu radio sigue siendo tuya.",
+    "visitSynapsr": "Visitar synapsr.io",
+    "license": "Licencia GPL-3.0 · Hecho con Tauri, Rust y React",
+    "sponsorLogoAlt": "France 2030",
+    "sponsorBody": "Operación apoyada por el Estado francés en el marco de la iniciativa Territoires Numériques Éducatifs del Programme d'investissements d'avenir, gestionada por Caisse des Dépôts.",
+    "suiteStudio": "Descubre Suite.Studio"
+  },
+  "errors": {
+    "openSetup": "Abrir Ajustes",
+    "noServer": "Añade primero un servidor — abre Ajustes.",
+    "noDevice": "Elige primero un micrófono.",
+    "noRelaySource": "Elige primero una fuente de retransmisión.",
+    "missingHost": "Falta la dirección del servidor.",
+    "badPort": "El puerto del servidor debe estar entre 1 y 65535.",
+    "missingMount": "Falta el punto de montaje (algo como /aircast.mp3).",
+    "mountSlash": "El punto de montaje debe empezar con una barra, p. ej. /aircast.mp3.",
+    "missingUsername": "Falta el nombre de usuario (Icecast suele esperar «source»).",
+    "dialogTitle": "Error de conexión",
+    "details": "Detalles técnicos",
+    "showDetails": "Ver detalles",
+    "hideDetails": "Ocultar detalles",
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "ok": "OK",
+    "webdjSourceSplit": "Con el usuario «source», la contraseña no puede contener comas ni dos puntos — el servidor lo interpretaría como un segundo usuario. Usa en su lugar tu usuario de DJ."
+  }
+}

@@ -58,7 +58,7 @@ export interface MetadataSettings {
 
 export interface Settings {
   reconnectIntervalSeconds: number;
-  language: string; // "auto" | "en" | "fr"
+  language: string; // "auto" | "en" | "fr" | "es"
   activePreset?: string | null;
   musicVolumeWhenMicOpen: number; // 0.0 (silent) .. 1.0 (full)
   crossfadeSeconds: number; // 0 .. 30 — fade between music tracks on Next

@@ -218,9 +218,10 @@ export function SettingsModal({
       ref={dialogRef}
       onClose={onClose}
       onClick={handleBackdropClick}
-      className="fixed inset-0 m-auto h-[640px] max-h-[85vh] w-full max-w-3xl rounded-2xl bg-zinc-900 p-0 text-zinc-100 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm open:flex open:flex-col"
+      className="fixed inset-0 m-auto h-[640px] max-h-[85vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-zinc-900 p-0 text-zinc-100 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
     >
-      <header className="flex items-center justify-between px-6 py-4">
+      <div className="flex h-full min-h-0 flex-col overflow-hidden">
+        <header className="flex shrink-0 items-center justify-between px-6 py-4">
         <h2 className="text-base font-semibold tracking-tight">{t("settings.title")}</h2>
         <button
           type="button"
@@ -335,7 +336,7 @@ export function SettingsModal({
         )}
       </div>
 
-      <footer className="flex items-center justify-between gap-4 border-t border-zinc-800 px-6 py-4">
+      <footer className="flex shrink-0 items-center justify-between gap-4 border-t border-zinc-800 px-6 py-4">
         <div className="flex items-center gap-3">
           <Globe className="h-4 w-4 text-zinc-500" />
           <LanguagePicker
@@ -343,7 +344,7 @@ export function SettingsModal({
             onChange={(pref) => onSettingsChange({ ...settings, language: pref })}
           />
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <span className="text-xs text-zinc-500">{t("settings.savedAuto")}</span>
           <button
             type="button"
@@ -354,6 +355,7 @@ export function SettingsModal({
           </button>
         </div>
       </footer>
+      </div>
     </dialog>
   );
 }
@@ -379,7 +381,7 @@ function ServersSidebar({
 }) {
   const { t } = useT();
   return (
-    <aside className="flex w-56 shrink-0 flex-col gap-2 border-r border-zinc-800/70 bg-zinc-950/50 px-3 py-4">
+    <aside className="flex min-h-0 w-56 shrink-0 flex-col gap-2 border-r border-zinc-800/70 bg-zinc-950/50 px-3 py-4">
       <div className="flex items-center justify-between px-2">
         <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
           {t("settings.serversTitle")}
@@ -512,6 +514,7 @@ function LanguagePicker({
     { value: "auto", label: t("settings.languageAuto") },
     { value: "en", label: t("settings.languageEn") },
     { value: "fr", label: t("settings.languageFr") },
+    { value: "es", label: t("settings.languageEs") },
   ];
   return (
     <div className="flex items-center rounded-full bg-zinc-800 p-0.5">

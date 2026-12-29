@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { Cable, Mic, Radio, Settings as SettingsIcon, SlidersHorizontal } from "lucide-react";
 import { AboutModal } from "@/components/AboutModal";
@@ -290,7 +290,7 @@ function Shell({ settings, updateSettings }: ShellProps) {
 
   return (
     <main className="flex h-screen flex-col bg-zinc-950 text-zinc-100">
-      <header className="grid shrink-0 grid-cols-3 items-center gap-4 bg-zinc-950 px-5 py-3.5">
+      <header className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-4 bg-zinc-950 px-5 py-3.5">
         <div className="flex items-center gap-2.5 justify-self-start">
           <div className="rounded-xl bg-rose-500 p-2 text-white shadow-md shadow-rose-500/30">
             <Radio className="h-4 w-4" />
@@ -498,7 +498,11 @@ function ModeSwitch({
   onChange: (m: AppMode) => void;
   enabled: { simple: boolean; studio: boolean; relay: boolean };
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRefs = useRef<Partial<Record<AppMode, HTMLButtonElement | null>>>({});
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+
   // Compose the list of visible modes in stable order. If only one mode is
   // visible, hide the switch entirely — there's nothing to switch.
   // Studio first as it's the most used mode in production. Simple is the
@@ -506,23 +510,50 @@ function ModeSwitch({
   const visible: AppMode[] = (["studio", "simple", "relay"] as AppMode[]).filter(
     (m) => enabled[m],
   );
+  const visibleKey = visible.join(",");
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const btn = buttonRefs.current[value];
+      if (!btn) {
+        setIndicator(null);
+        return;
+      }
+      setIndicator({ left: btn.offsetLeft, width: btn.offsetWidth });
+    };
+
+    measure();
+
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [value, locale, visibleKey]);
+
   if (visible.length < 2) return null;
 
-  const idx = Math.max(0, visible.indexOf(value));
-
-  // Each ModeButton has a fixed w-28 (7rem) width, so the sliding indicator
-  // can be sized to match and translated by full button widths (`100%` =
-  // its own width = one button).
   return (
-    <div className="relative flex items-center rounded-full bg-zinc-900 p-1 shadow-inner shadow-black/30">
-      <span
-        aria-hidden
-        className="absolute inset-y-1 left-1 w-28 rounded-full bg-gradient-to-b from-rose-400 to-rose-500 shadow-md shadow-rose-500/30 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]"
-        style={{ transform: `translateX(${idx * 100}%)` }}
-      />
+    <div
+      ref={containerRef}
+      className="relative flex items-center rounded-full bg-zinc-900 p-1 shadow-inner shadow-black/30"
+    >
+      {indicator && (
+        <span
+          aria-hidden
+          className="absolute inset-y-1 left-0 rounded-full bg-gradient-to-b from-rose-400 to-rose-500 shadow-md shadow-rose-500/30 transition-[transform,width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]"
+          style={{
+            width: `${indicator.width}px`,
+            transform: `translateX(${indicator.left}px)`,
+          }}
+        />
+      )}
       {visible.map((m) => (
         <ModeButton
           key={m}
+          buttonRef={(el) => {
+            buttonRefs.current[m] = el;
+          }}
           active={m === value}
           onClick={() => onChange(m)}
           icon={modeIcon(m)}
@@ -550,23 +581,26 @@ function ModeButton({
   active,
   onClick,
   icon,
+  buttonRef,
 }: {
   children: React.ReactNode;
   active: boolean;
   onClick: () => void;
   icon: React.ReactNode;
+  buttonRef?: (el: HTMLButtonElement | null) => void;
 }) {
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={onClick}
       className={[
-        "relative z-10 flex w-28 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors duration-200",
+        "relative z-10 flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors duration-200",
         active ? "text-white" : "text-zinc-500 hover:text-zinc-300",
       ].join(" ")}
     >
       <span
-        className={`transition-transform duration-300 ${active ? "scale-110" : "scale-100"}`}
+        className={`shrink-0 transition-transform duration-300 ${active ? "scale-110" : "scale-100"}`}
       >
         {icon}
       </span>

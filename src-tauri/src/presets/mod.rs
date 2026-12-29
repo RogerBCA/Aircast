@@ -200,7 +200,7 @@ impl Default for EnabledModes {
 #[serde(default, rename_all = "camelCase")]
 pub struct Settings {
     pub reconnect_interval_seconds: u64,
-    pub language: String, // "auto" | "en" | "fr"
+    pub language: String, // "auto" | "en" | "fr" | "es"
     pub active_preset: Option<String>,
     /// 0.0 (fully muted) .. 1.0 (full volume) for music while the mic is open.
     /// Default 0.3 (music ducks to 30% of its level).

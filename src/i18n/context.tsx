@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   type ReactNode,
 } from "react";
@@ -29,6 +30,9 @@ interface ProviderProps {
 
 export function LocaleProvider({ pref, setPref, children }: ProviderProps) {
   const locale = useMemo(() => resolveLocale(pref), [pref]);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
   const t = useCallback(
     (key: string, params?: Record<string, string | number>) =>
       translate(locale, key, params),

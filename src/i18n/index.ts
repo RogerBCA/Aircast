@@ -1,17 +1,19 @@
 import en from "./locales/en.json";
 import fr from "./locales/fr.json";
+import es from "./locales/es.json";
 
-export type Locale = "en" | "fr";
+export type Locale = "en" | "fr" | "es";
 export type LanguagePref = "auto" | Locale;
 
-const dictionaries: Record<Locale, unknown> = { en, fr };
+const dictionaries: Record<Locale, unknown> = { en, fr, es };
 
-export const SUPPORTED_LOCALES: Locale[] = ["en", "fr"];
+export const SUPPORTED_LOCALES: Locale[] = ["en", "fr", "es"];
 
 export function detectLocale(): Locale {
   const lang = (typeof navigator !== "undefined" ? navigator.language : "en")
     .toLowerCase();
   if (lang.startsWith("fr")) return "fr";
+  if (lang.startsWith("es")) return "es";
   return "en";
 }
 

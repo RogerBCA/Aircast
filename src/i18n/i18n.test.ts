@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import { detectLocale, resolveLocale, translate } from "./index";
 import en from "./locales/en.json";
 import fr from "./locales/fr.json";
+import es from "./locales/es.json";
 
 describe("translate", () => {
   it("returns the value for a known nested key", () => {
     expect(translate("en", "header.setup")).toBe("Setup");
     expect(translate("fr", "header.setup")).toBe("Réglages");
+    expect(translate("es", "header.setup")).toBe("Ajustes");
   });
 
   it("falls back to English for missing French keys", () => {
@@ -28,6 +30,9 @@ describe("translate", () => {
     expect(
       translate("fr", "status.reconnectingIn", { seconds: 5 }),
     ).toBe("Reconnexion dans 5s…");
+    expect(
+      translate("es", "status.reconnectingIn", { seconds: 4 }),
+    ).toBe("Reconectando en 4s…");
   });
 
   it("substitutes multiple placeholders", () => {
@@ -41,6 +46,7 @@ describe("resolveLocale", () => {
   it("returns the explicit locale when set", () => {
     expect(resolveLocale("en")).toBe("en");
     expect(resolveLocale("fr")).toBe("fr");
+    expect(resolveLocale("es")).toBe("es");
   });
 
   it("delegates to navigator detection on auto", () => {
@@ -60,10 +66,20 @@ describe("detectLocale", () => {
     if (original) Object.defineProperty(navigator, "language", original);
   });
 
-  it("returns 'en' for non-French languages", () => {
+  it("returns 'es' for Spanish navigator languages", () => {
     const original = Object.getOwnPropertyDescriptor(navigator, "language");
     Object.defineProperty(navigator, "language", {
       value: "es-ES",
+      configurable: true,
+    });
+    expect(detectLocale()).toBe("es");
+    if (original) Object.defineProperty(navigator, "language", original);
+  });
+
+  it("returns 'en' for unsupported languages", () => {
+    const original = Object.getOwnPropertyDescriptor(navigator, "language");
+    Object.defineProperty(navigator, "language", {
+      value: "de-DE",
       configurable: true,
     });
     expect(detectLocale()).toBe("en");
@@ -72,9 +88,9 @@ describe("detectLocale", () => {
 });
 
 describe("locale dictionaries are in sync", () => {
-  // Walk the EN dictionary and ensure every leaf key exists in FR.
+  // Walk the EN dictionary and ensure every leaf key exists in FR and ES.
   // Regression guard: it's very easy to add a new key to one and forget
-  // the other.
+  // the others.
   function leafKeys(obj: unknown, prefix = ""): string[] {
     if (typeof obj !== "object" || obj === null) return [prefix];
     const out: string[] = [];
@@ -85,17 +101,27 @@ describe("locale dictionaries are in sync", () => {
     return out;
   }
 
+  const enKeys = new Set(leafKeys(en));
+  const frKeys = new Set(leafKeys(fr));
+  const esKeys = new Set(leafKeys(es));
+
   it("every English key has a French translation", () => {
-    const enKeys = new Set(leafKeys(en));
-    const frKeys = new Set(leafKeys(fr));
     const missing = [...enKeys].filter((k) => !frKeys.has(k));
     expect(missing).toEqual([]);
   });
 
   it("every French key has an English translation", () => {
-    const enKeys = new Set(leafKeys(en));
-    const frKeys = new Set(leafKeys(fr));
     const extra = [...frKeys].filter((k) => !enKeys.has(k));
+    expect(extra).toEqual([]);
+  });
+
+  it("every English key has a Spanish translation", () => {
+    const missing = [...enKeys].filter((k) => !esKeys.has(k));
+    expect(missing).toEqual([]);
+  });
+
+  it("every Spanish key has an English translation", () => {
+    const extra = [...esKeys].filter((k) => !enKeys.has(k));
     expect(extra).toEqual([]);
   });
 });
