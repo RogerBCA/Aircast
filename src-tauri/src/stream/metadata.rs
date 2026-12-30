@@ -20,7 +20,6 @@
 //! - File mode → file content (read by [`file_watcher`])
 //! - Static mode → literal `static_text`
 //! - Auto mode + mic-open + non-empty `mic_override` → render `mic_override`
-//! - Auto mode + cart playing → cart name
 //! - Auto mode + music playing → render `template`
 //! - Otherwise → `show_name` if set, else `station_name`, else empty
 //!
@@ -127,12 +126,6 @@ pub fn compose_title(input: &ComposeInput, settings: &MetadataSettings) -> Strin
 fn compose_auto(input: &ComposeInput, settings: &MetadataSettings) -> String {
     if input.mic_open && !settings.mic_override.trim().is_empty() {
         return render_template(&settings.mic_override, input, settings);
-    }
-    if let Some(name) = input.current_cart.as_deref() {
-        let trimmed = name.trim();
-        if !trimmed.is_empty() {
-            return trimmed.to_string();
-        }
     }
     if input.current_track.is_some() {
         return render_template(&settings.template, input, settings);
@@ -616,7 +609,7 @@ mod tests {
     }
 
     #[test]
-    fn compose_cart_takes_priority_over_music() {
+    fn compose_cart_does_not_override_music() {
         let s = auto_settings();
         let input = ComposeInput {
             current_track: Some(track("Track", Some("A"))),
@@ -624,7 +617,7 @@ mod tests {
             ..Default::default()
         };
         let out = compose_title(&input, &s);
-        assert_eq!(out, "Jingle XYZ");
+        assert_eq!(out, "A — Track");
     }
 
     #[test]
