@@ -105,7 +105,10 @@
     "add": "Añadir pistas",
     "nowPlaying": "Sonando ahora",
     "empty": "Aún no hay pistas",
-    "emptyHint": "Haz clic aquí o en «Añadir pistas» para empezar una cola.",
+    "emptyHint": "Haz clic aquí, pulsa «Añadir pistas» o arrastra archivos de audio.",
+    "dropTitle": "Suelta para añadir a la cola",
+    "dropFormats": "MP3, WAV, FLAC, OGG, M4A",
+    "dropInvalid": "No se encontró ningún archivo de audio compatible.",
     "moveUp": "Subir",
     "moveDown": "Bajar",
     "remove": "Quitar"

@@ -105,7 +105,10 @@
     "add": "Ajouter",
     "nowPlaying": "En cours",
     "empty": "Pas encore de morceaux",
-    "emptyHint": "Clique ici ou sur « Ajouter » pour commencer une file.",
+    "emptyHint": "Clique ici, sur « Ajouter », ou glisse des fichiers audio.",
+    "dropTitle": "Dépose pour ajouter à la file",
+    "dropFormats": "MP3, WAV, FLAC, OGG, M4A",
+    "dropInvalid": "Aucun fichier audio compatible trouvé.",
     "moveUp": "Monter",
     "moveDown": "Descendre",
     "remove": "Supprimer"

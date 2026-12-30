@@ -105,7 +105,10 @@
     "add": "Add tracks",
     "nowPlaying": "Now playing",
     "empty": "No tracks yet",
-    "emptyHint": "Click here or \"Add tracks\" to start a queue.",
+    "emptyHint": "Click here, press \"Add tracks\", or drag audio files here.",
+    "dropTitle": "Drop to add to queue",
+    "dropFormats": "MP3, WAV, FLAC, OGG, M4A",
+    "dropInvalid": "No compatible audio files found.",
     "moveUp": "Move up",
     "moveDown": "Move down",
     "remove": "Remove"

@@ -1,8 +1,26 @@
+import { useEffect, useRef, useState } from "react";
+import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
-import { ChevronDown, ChevronUp, ListMusic, Plus, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, ListMusic, Plus, Trash2, Upload } from "lucide-react";
 import { api } from "@/lib/api";
 import { useT } from "@/i18n/context";
 import type { MusicSnapshot } from "@/types";
+
+const AUDIO_EXTENSIONS = ["mp3", "wav", "flac", "ogg", "m4a"];
+
+function filterAudioPaths(paths: string[]): string[] {
+  return paths.filter((p) => {
+    const idx = p.lastIndexOf(".");
+    if (idx === -1) return false;
+    return AUDIO_EXTENSIONS.includes(p.slice(idx + 1).toLowerCase());
+  });
+}
+
+function isPointInside(el: HTMLElement | null, x: number, y: number): boolean {
+  if (!el) return false;
+  const rect = el.getBoundingClientRect();
+  return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+}
 
 interface Props {
   snapshot: MusicSnapshot;
@@ -11,10 +29,76 @@ interface Props {
 
 export function MusicQueue({ snapshot, onChange }: Props) {
   const { t } = useT();
+  const dropZoneRef = useRef<HTMLElement>(null);
+  const [isDraggingOver, setIsDraggingOver] = useState(false);
+  const [dropError, setDropError] = useState<string | null>(null);
+  const errorTimerRef = useRef<number | null>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    return () => {
+      if (errorTimerRef.current !== null) window.clearTimeout(errorTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    let unlisten: (() => void) | null = null;
+
+    const showInvalid = () => {
+      setDropError(t("queue.dropInvalid"));
+      if (errorTimerRef.current !== null) window.clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = window.setTimeout(() => setDropError(null), 3000);
+    };
+
+    getCurrentWebview()
+      .onDragDropEvent((event) => {
+        const payload = event.payload;
+        if (payload.type === "leave") {
+          setIsDraggingOver(false);
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        const x = payload.position.x / scale;
+        const y = payload.position.y / scale;
+        const inside = isPointInside(dropZoneRef.current, x, y);
+
+        if (payload.type === "enter" || payload.type === "over") {
+          setIsDraggingOver(inside);
+          return;
+        }
+
+        if (payload.type === "drop") {
+          setIsDraggingOver(false);
+          if (!inside) return;
+          const valid = filterAudioPaths(payload.paths);
+          if (valid.length === 0) {
+            showInvalid();
+            return;
+          }
+          setDropError(null);
+          void api.musicEnqueue(valid).then(() => onChangeRef.current());
+        }
+      })
+      .then((fn) => {
+        if (cancelled) fn();
+        else unlisten = fn;
+      })
+      .catch(() => {
+        // Non-Tauri environment (e.g. plain browser / tests)
+      });
+
+    return () => {
+      cancelled = true;
+      unlisten?.();
+    };
+  }, [t]);
+
   async function handleAdd() {
     const selected = await openDialog({
       multiple: true,
-      filters: [{ name: "Audio", extensions: ["mp3", "wav", "flac", "ogg", "m4a"] }],
+      filters: [{ name: "Audio", extensions: AUDIO_EXTENSIONS }],
     });
     if (!selected) return;
     const paths = Array.isArray(selected) ? selected : [selected];
@@ -34,8 +118,14 @@ export function MusicQueue({ snapshot, onChange }: Props) {
   }
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col rounded-2xl bg-zinc-900">
-      <header className="flex items-center justify-between px-6 py-4">
+    <section
+      ref={dropZoneRef}
+      className={[
+        "relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-zinc-900 transition-shadow",
+        isDraggingOver ? "ring-2 ring-inset ring-rose-500/80" : "",
+      ].join(" ")}
+    >
+      <header className="flex shrink-0 items-center justify-between px-6 py-4">
         <h3 className="flex items-center gap-2 text-sm font-medium text-zinc-200">
           <ListMusic className="h-4 w-4 text-zinc-500" />
           {t("queue.title")}
@@ -50,8 +140,16 @@ export function MusicQueue({ snapshot, onChange }: Props) {
         </button>
       </header>
 
+      {dropError && (
+        <div className="mx-3 mb-2 rounded-lg bg-rose-500/15 px-3 py-1.5 text-xs text-rose-300 ring-1 ring-rose-500/30">
+          {dropError}
+        </div>
+      )}
+
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pb-3">
-        {snapshot.queue.length === 0 && !snapshot.current && <EmptyState onAdd={handleAdd} />}
+        {snapshot.queue.length === 0 && !snapshot.current && (
+          <EmptyState onAdd={handleAdd} isDraggingOver={isDraggingOver} />
+        )}
 
         {snapshot.current && (
           <div className="mb-2 flex items-center gap-3 rounded-xl bg-rose-500/15 px-4 py-3">
@@ -95,24 +193,47 @@ export function MusicQueue({ snapshot, onChange }: Props) {
           </div>
         ))}
       </div>
+      {isDraggingOver && (snapshot.queue.length > 0 || snapshot.current) && (
+        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-rose-500/80 bg-zinc-950/80 backdrop-blur-[1px]">
+          <div className="rounded-full bg-rose-500/20 p-3 text-rose-400">
+            <Upload className="h-6 w-6" />
+          </div>
+          <div className="text-sm font-semibold text-zinc-100">{t("queue.dropTitle")}</div>
+          <div className="text-xs text-zinc-400">{t("queue.dropFormats")}</div>
+        </div>
+      )}
     </section>
   );
 }
 
-function EmptyState({ onAdd }: { onAdd: () => void }) {
+function EmptyState({ onAdd, isDraggingOver }: { onAdd: () => void; isDraggingOver: boolean }) {
   const { t } = useT();
   return (
     <button
       type="button"
       onClick={onAdd}
-      className="m-3 flex flex-1 flex-col items-center justify-center gap-3 rounded-2xl bg-zinc-800/40 px-6 py-12 text-center text-zinc-400 transition-colors hover:bg-zinc-800/80 hover:text-zinc-200"
+      className={[
+        "m-3 flex flex-1 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-6 py-12 text-center transition-colors",
+        isDraggingOver
+          ? "border-rose-500/80 bg-rose-500/10 text-zinc-100"
+          : "border-zinc-700/60 bg-zinc-800/40 text-zinc-400 hover:border-zinc-600 hover:bg-zinc-800/80 hover:text-zinc-200",
+      ].join(" ")}
     >
-      <div className="rounded-full bg-zinc-800 p-3">
-        <ListMusic className="h-6 w-6" />
+      <div
+        className={[
+          "rounded-full p-3 transition-colors",
+          isDraggingOver ? "bg-rose-500/20 text-rose-400" : "bg-zinc-800",
+        ].join(" ")}
+      >
+        {isDraggingOver ? <Upload className="h-6 w-6" /> : <ListMusic className="h-6 w-6" />}
       </div>
       <div>
-        <div className="text-sm font-semibold text-zinc-200">{t("queue.empty")}</div>
-        <div className="mt-1 text-xs text-zinc-500">{t("queue.emptyHint")}</div>
+        <div className="text-sm font-semibold text-zinc-200">
+          {isDraggingOver ? t("queue.dropTitle") : t("queue.empty")}
+        </div>
+        <div className="mt-1 text-xs text-zinc-500">
+          {isDraggingOver ? t("queue.dropFormats") : t("queue.emptyHint")}
+        </div>
       </div>
     </button>
   );
